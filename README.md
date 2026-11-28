@@ -1,35 +1,14 @@
-# 🚗 ADAS Object Detection & Real-Time Safety Decision System
-### YOLOv8-based Multi-Class Detection + Production Inference Engine | 🏆 1st Prize Winner
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00C9FF)](https://github.com/ultralytics/ultralytics)
-[![ONNXRuntime](https://img.shields.io/badge/ONNXRuntime-005CED?logo=onnx)](https://onnxruntime.ai/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv)](https://opencv.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Author](https://img.shields.io/badge/Author-Vignesh_Manivasakam-0A66C2.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vignesh-manivasakam)
-
-<p align="center">
-  <img src="assets/ADAS.png" alt="ADAS System Architecture" width="800"/>
-</p>
-
-<p align="center">
-  <img src="assets/demo/detection_results.gif" alt="ADAS Detection Demo" width="800"/>
-  <br>
-  <em>Real-time object detection + safety decision-making optimized for challenging Indian road conditions</em>
-</p>
-
----
+### YOLOv8-based Multi-Class Detection + Production Inference Engine
 
 ## 🎯 Project Overview
 
-This project implements a **full-stack, production-ready ADAS system** specifically built for **Indian road scenarios** — going beyond object detection to deliver real-time, prioritized driving decisions frame by frame.
+This project implements a **full-stack, production-ready system** specifically built for **Indian road scenarios** — going beyond object detection to deliver real-time, prioritized driving decisions frame by frame.
 
 **Two layers, built end-to-end:**
 - **Layer 1 — Detection Model**: YOLOv8m trained on Indian road data, handling complex challenges unique to Indian traffic
 - **Layer 2 — Inference Engine**: A real-time safety decision pipeline that wraps the model and translates detections into structured driving commands
 
 ### Key Achievements
-- 🏆 **1st Prize Winner — Autonomous Driving & Edge Computer Vision Hackathon (Bosch Global Software Technologies)**
 - 📊 **mAP@50-95: 0.420** | **mAP@50: 0.641** on IDD dataset
 - 🎯 **Precision: 0.773** | **Recall: 0.569** | **F1-Score: 0.655**
 - 🚀 **13 object classes** detected with real-time performance
@@ -370,8 +349,8 @@ nvidia-smi         # CUDA GPU recommended
 ### Installation
 
 ```bash
-git clone https://github.com/Vignesh-Manivasakam/ADAS-Object-Detection-Indian-Roads.git
-cd ADAS-Object-Detection-Indian-Roads
+git clone https://github.com/UtkarshTrivedi2934/MargDrishti.git
+cd MargDrishti
 
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
@@ -447,52 +426,6 @@ yolo export model=weights/best.pt format=tflite
 yolo export model=weights/best.pt format=coreml
 ```
 
----
-
-## 📁 Project Structure
-
-```
-ADAS-Object-Detection-Indian-Roads/
-│
-├── README.md
-├── requirements.txt
-├── Final_Code.py                      # Full inference engine (main entry point)
-│
-├── scripts/
-│   ├── train_idd_base.py              # Stage 1 training (640px)
-│   ├── refine_tuning.py               # Stage 2 fine-tuning (960px)
-│   ├── run_augmentation.py            # Offline augmentation pipeline
-│   ├── quantize_model.py              # INT8 quantization
-│   └── inference.py                   # Standard inference script
-│
-├── weights/
-│   ├── best.pt                        # FP32 PyTorch model
-│   └── best_int8.pt                   # INT8 quantized model
-│
-├── data/
-│   ├── master_data.yaml               # Dataset config
-│   └── README.md                      # Dataset setup guide
-│
-├── trapezoid_config.json              # Saved trapezoid ROI config
-│
-├── assets/
-│   ├── demo/detection_results.gif
-│   ├── results/
-│   └── augmentation/
-│
-├── notebooks/
-│   ├── exploratory_data_analysis.ipynb
-│   ├── model_evaluation.ipynb
-│   └── inference_demo.ipynb
-│
-└── docs/
-    ├── TRAINING.md
-    ├── DEPLOYMENT.md
-    └── METRICS.md
-```
-
----
-
 ## 📈 Results & Analysis
 
 ### Training Curves
@@ -532,98 +465,6 @@ ADAS-Object-Detection-Indian-Roads/
 - Mitigation: 1280px input helps but still challenging
 
 </details>
-
----
-
-## 🛠️ Advanced Usage
-
-### Custom Dataset Training
-
-```bash
-# Prepare dataset in YOLO format, then create data.yaml:
-cat > data/custom_data.yaml << EOF
-path: /path/to/data
-train: images/train
-val: images/val
-names:
-  0: class_name_1
-  1: class_name_2
-EOF
-
-python scripts/train_idd_base.py --data data/custom_data.yaml
-```
-
-### Hyperparameter Tuning
-
-```bash
-python scripts/train_idd_base.py --tune
-```
-
----
-
-## 📝 Citation
-
-```bibtex
-@misc{manivasakam2024adas,
-  author = {Vignesh Manivasakam},
-  title = {ADAS Object Detection for Indian Road Scenarios},
-  year = {2024},
-  publisher = {GitHub},
-  howpublished = {\url{https://github.com/Vignesh-Manivasakam/ADAS-Object-Detection-Indian-Roads}}
-}
-```
-
-**Dataset Citation (IDD):**
-```bibtex
-@inproceedings{varma2019idd,
-  title={IDD: A Dataset for Exploring Problems of Autonomous Navigation in Unconstrained Environments},
-  author={Varma, Girish and Subramanian, Anbumani and Namboodiri, Anoop and Chandraker, Manmohan and Jawahar, CV},
-  booktitle={IEEE Winter Conference on Applications of Computer Vision (WACV)},
-  year={2019}
-}
-```
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-**Open areas for contribution:**
-- [ ] Improve rare class detection (animal, bicycle)
-- [ ] Add DeepSORT / ByteTrack for more robust multi-object tracking
-- [ ] TensorRT optimization for <20ms inference on Jetson
-- [ ] Transformer-based detection (DETR, DINO)
-- [ ] Multi-camera fusion for 360° detection
-- [ ] Expand decision logic with lane departure and blind-spot warnings
-
----
-
-## 📄 License
-
-Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **IIT Hyderabad** for the Indian Driving Dataset (IDD)
-- **Ultralytics** for the YOLOv8 framework
-- **Albumentations** for the data augmentation library
-- **ADAS Hackathon Organizers** for the platform and challenge
-
----
-
-## 📧 Contact
-
-**Vignesh Manivasakam**
-- 📧 Email: vicky.manivasagam@gmail.com
-- 💼 LinkedIn: [Vignesh Manivasakam](https://www.linkedin.com/in/vignesh-manivasakam)
-- 🐙 GitHub: [@Vignesh-Manivasakam](https://github.com/Vignesh-Manivasakam)
 
 ---
 
