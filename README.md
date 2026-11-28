@@ -1,5 +1,5 @@
 
-### YOLOv8-based Multi-Class Detection + Production Inference Engine | 🏆 1st Prize Winner
+### YOLOv8-based Multi-Class Detection + Production Inference Engine 
 
 
 <p align="center">
