@@ -1,12 +1,6 @@
-# 🚗 ADAS Object Detection & Real-Time Safety Decision System
+
 ### YOLOv8-based Multi-Class Detection + Production Inference Engine | 🏆 1st Prize Winner
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00C9FF)](https://github.com/ultralytics/ultralytics)
-[![ONNXRuntime](https://img.shields.io/badge/ONNXRuntime-005CED?logo=onnx)](https://onnxruntime.ai/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv)](https://opencv.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Author](https://img.shields.io/badge/Author-Vignesh_Manivasakam-0A66C2.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vignesh-manivasakam)
+
 
 <p align="center">
   <img src="assets/ADAS.png" alt="ADAS System Architecture" width="800"/>
@@ -370,7 +364,7 @@ nvidia-smi         # CUDA GPU recommended
 ### Installation
 
 ```bash
-git clone https://github.com/Vignesh-Manivasakam/ADAS-Object-Detection-Indian-Roads.git
+git clone https://github.com/UtkarshTrivedi2934/MargDrishti.git
 cd ADAS-Object-Detection-Indian-Roads
 
 python -m venv venv
@@ -552,85 +546,3 @@ EOF
 
 python scripts/train_idd_base.py --data data/custom_data.yaml
 ```
-
-### Hyperparameter Tuning
-
-```bash
-python scripts/train_idd_base.py --tune
-```
-
----
-
-## 📝 Citation
-
-```bibtex
-@misc{manivasakam2024adas,
-  author = {Vignesh Manivasakam},
-  title = {ADAS Object Detection for Indian Road Scenarios},
-  year = {2024},
-  publisher = {GitHub},
-  howpublished = {\url{https://github.com/Vignesh-Manivasakam/ADAS-Object-Detection-Indian-Roads}}
-}
-```
-
-**Dataset Citation (IDD):**
-```bibtex
-@inproceedings{varma2019idd,
-  title={IDD: A Dataset for Exploring Problems of Autonomous Navigation in Unconstrained Environments},
-  author={Varma, Girish and Subramanian, Anbumani and Namboodiri, Anoop and Chandraker, Manmohan and Jawahar, CV},
-  booktitle={IEEE Winter Conference on Applications of Computer Vision (WACV)},
-  year={2019}
-}
-```
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-**Open areas for contribution:**
-- [ ] Improve rare class detection (animal, bicycle)
-- [ ] Add DeepSORT / ByteTrack for more robust multi-object tracking
-- [ ] TensorRT optimization for <20ms inference on Jetson
-- [ ] Transformer-based detection (DETR, DINO)
-- [ ] Multi-camera fusion for 360° detection
-- [ ] Expand decision logic with lane departure and blind-spot warnings
-
----
-
-## 📄 License
-
-Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **IIT Hyderabad** for the Indian Driving Dataset (IDD)
-- **Ultralytics** for the YOLOv8 framework
-- **Albumentations** for the data augmentation library
-- **ADAS Hackathon Organizers** for the platform and challenge
-
----
-
-## 📧 Contact
-
-**Vignesh Manivasakam**
-- 📧 Email: vicky.manivasagam@gmail.com
-- 💼 LinkedIn: [Vignesh Manivasakam](https://www.linkedin.com/in/vignesh-manivasakam)
-- 🐙 GitHub: [@Vignesh-Manivasakam](https://github.com/Vignesh-Manivasakam)
-
----
-
-<p align="center">
-  <b>⭐ If you find this project useful, please consider giving it a star! ⭐</b>
-</p>
-
-<p align="center">
-  <sub>Built with ❤️ for safer roads in India</sub>
-</p>
