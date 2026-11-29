@@ -23,7 +23,6 @@ This project implements a **full-stack, production-ready ADAS system** specifica
 - **Layer 2 — Inference Engine**: A real-time safety decision pipeline that wraps the model and translates detections into structured driving commands
 
 ### Key Achievements
-- 🏆 **1st Prize Winner — Autonomous Driving & Edge Computer Vision Hackathon (Bosch Global Software Technologies)**
 - 📊 **mAP@50-95: 0.420** | **mAP@50: 0.641** on IDD dataset
 - 🎯 **Precision: 0.773** | **Recall: 0.569** | **F1-Score: 0.655**
 - 🚀 **13 object classes** detected with real-time performance
